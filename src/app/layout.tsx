@@ -2,6 +2,9 @@ import type {Metadata} from "next";
 import {Nunito_Sans} from "next/font/google";
 import "./globals.css";
 import type React from "react";
+import Providers from "@/app/providers";
+import AppSidebar from "@/components/app-sidebar";
+import {SidebarProvider, SidebarTrigger} from "@/components/ui/sidebar";
 
 const fontSans = Nunito_Sans({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -17,7 +20,17 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={fontSans.variable}>
-      <body className="antialiased">{children}</body>
+      <body className="antialiased">
+        <Providers>
+          <SidebarProvider>
+            <AppSidebar />
+            <main className="flex flex-1 flex-col p-4 min-h-screen relative">
+              <SidebarTrigger />
+              {children}
+            </main>
+          </SidebarProvider>
+        </Providers>
+      </body>
     </html>
   );
 }
