@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AccessibilitySettings">
+    <option name="checkAdvancedAria" value="true" />
+    <option name="checkAnimations" value="true" />
+    <option name="checkAriaAttributes" value="true" />
+    <option name="checkAriaLiveRegions" value="true" />
+    <option name="checkColorContrast" value="true" />
+    <option name="checkContextHelp" value="true" />
+    <option name="checkDataVisualization" value="true" />
+    <option name="checkDialogModal" value="true" />
+    <option name="checkErrorPreventionAll" value="true" />
+    <option name="checkFocusManagement" value="true" />
+    <option name="checkFocusVisibleStyles" value="true" />
+    <option name="checkFormLabels" value="true" />
+    <option name="checkFormValidation" value="true" />
+    <option name="checkHeadingHierarchy" value="true" />
+    <option name="checkIframes" value="true" />
+    <option name="checkImageAlt" value="true" />
+    <option name="checkInteractiveElements" value="true" />
+    <option name="checkKeyboardAccessibility" value="true" />
+    <option name="checkLandmarks" value="true" />
+    <option name="checkLanguageAttributes" value="true" />
+    <option name="checkLinkPurpose" value="true" />
+    <option name="checkLinkText" value="true" />
+    <option name="checkListStructure" value="true" />
+    <option name="checkMediaElements" value="true" />
+    <option name="checkTableAccessibility" value="true" />
+    <option name="checkTimelineStepper" value="true" />
+    <option name="checkTooltipPopover" value="true" />
+    <option name="checkTouchTargetSize" value="true" />
+    <option name="checkTouchTargets" value="true" />
+    <option name="checkVideoAccessibility" value="true" />
+    <option name="enableDataVisualizationChecks" value="true" />
+    <option name="enableDynamicContentChecks" value="true" />
+  </component>
+</project>
