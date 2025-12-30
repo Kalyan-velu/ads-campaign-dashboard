@@ -6,6 +6,7 @@ import {
   SchoolReportCardFreeIcons,
 } from "@hugeicons/core-free-icons";
 import {HugeiconsIcon} from "@hugeicons/react";
+import {usePathname} from "next/dist/client/components/navigation";
 import Link from "next/link";
 import {
   Sidebar,
@@ -21,7 +22,7 @@ import {
 const items = [
   {
     title: "Dashboard",
-    url: "/dashboard",
+    url: "/",
     icon: DashboardBrowsingFreeIcons, // Global overview
   },
   {
@@ -71,29 +72,41 @@ const AppSidebar = () => {
       <SidebarContent>
         <SidebarGroup className={"p-0 group-data-[collapsible=icon]:p-2!"}>
           <SidebarGroupContent>
-            <SidebarMenu>
-              {items.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton
-                    // TODO - Check using useLayoutSelector hook
-                    isActive={item.url === "/"}
-                    size={"lg"}
-                    className={"bg-sidebar-accent relative"}
-                    render={<Link href={item.url} />}
-                  >
-                    {item.url === "/" && (
-                      <div className="absolute left-0.5 z-10 top-0 bottom-0 w-0.75 bg-primary rounded-r"></div>
-                    )}
-                    <HugeiconsIcon icon={item.icon} />
-                    <span>{item.title}</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
+            <AppSidebarMenu />
           </SidebarGroupContent>
         </SidebarGroup>
       </SidebarContent>
     </Sidebar>
+  );
+};
+
+const AppSidebarMenu = () => {
+  const pathname = usePathname();
+  const pathnameArray = pathname.split("/");
+  return (
+    <SidebarMenu>
+      {items.map((item) => {
+        const itemPathArray = item.url.split("/");
+
+        const currentPath = pathnameArray[pathnameArray.length - 1];
+        const itemPath = itemPathArray[itemPathArray.length - 1];
+
+        const isActive = itemPath === currentPath;
+        return (
+          <SidebarMenuItem key={item.title}>
+            <SidebarMenuButton
+              isActive={isActive}
+              size={"lg"}
+              className={"relative "}
+              render={<Link href={item.url} />}
+            >
+              <HugeiconsIcon icon={item.icon} />
+              <span>{item.title}</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        );
+      })}
+    </SidebarMenu>
   );
 };
 

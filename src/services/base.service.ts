@@ -1,6 +1,9 @@
+import {isServer} from "@tanstack/react-query";
 import {UnexpectedContentError} from "@/lib/error-instances";
 
-export const baseUrl = "/api";
+export const baseUrl = isServer
+  ? "https://mixo-fe-backend-task.vercel.app/"
+  : "/api";
 
 export const fetcher = async <T>(url: string) => {
   const res = await fetch(`${baseUrl}${url}`);

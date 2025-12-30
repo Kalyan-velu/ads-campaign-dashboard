@@ -1,7 +1,5 @@
 "use client";
 
 export default function Home() {
-  return (
-    <div className="flex whitespace-pre items-center justify-center bg-zinc-50 font-sans dark:bg-black"></div>
-  );
+  return <div className="grid gap-4 grid-cols-2"></div>;
 }
