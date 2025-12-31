@@ -20,3 +20,36 @@ async function safeJson<T>(res: Response): Promise<T> {
   }
   return (await res.json()) as T;
 }
+
+export const sseEventStream = (
+  url: string,
+  {
+    onOpen,
+    onMessage,
+    onClose,
+    onError,
+  }: {
+    onOpen?: (e: Event) => void;
+    onMessage?: (e: MessageEvent) => void;
+    onClose?: (e: Event) => void;
+    onError?: (e: Event) => void;
+  },
+) => {
+  const eventSource = new EventSource(`${baseUrl}${url}`);
+
+  eventSource.onopen = (e) => {
+    onOpen?.(e);
+  };
+  eventSource.onmessage = (e) => {
+    onMessage?.(e);
+  };
+  eventSource.onerror = (e) => {
+    onError?.(e);
+  };
+  return {
+    close: () => eventSource.close(),
+    readyState: eventSource.readyState,
+    addEventListener: eventSource.addEventListener.bind(eventSource),
+    removeEventListener: eventSource.removeEventListener.bind(eventSource),
+  };
+};

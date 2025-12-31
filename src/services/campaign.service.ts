@@ -12,13 +12,13 @@ export const getCampaigns = async () =>
 export const getCampaignById = (id: string) =>
   fetcher<SingleCampaignResponse>(`/campaigns/${id}`);
 
-// Campaign Insights
 /**
  * Get all campaign insights
  * @returns {Promise<GlobalInsightsResponse|null>}
  */
-export const getGlobalInsights = async (): Promise<GlobalInsightsResponse | null> =>
-  fetcher<GlobalInsightsResponse>("/campaigns/insights");
+export const getGlobalInsights =
+  async (): Promise<GlobalInsightsResponse | null> =>
+    fetcher<GlobalInsightsResponse>("/campaigns/insights");
 
 export const getCampaignInsightsById = async (
   id: string,

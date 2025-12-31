@@ -1,4 +1,7 @@
-import {Calendar, DollarSign, TrendingUp} from "lucide-react";
+import {Calendar01Icon, Dollar01FreeIcons, Wallet01Icon,} from "@hugeicons/core-free-icons";
+import {HugeiconsIcon} from "@hugeicons/react";
+import {TrendingUp} from "lucide-react";
+import Link from "next/link";
 import {Badge} from "@/components/ui/badge";
 import {Card, CardContent, CardDescription, CardHeader, CardTitle,} from "@/components/ui/card";
 import type {Campaign} from "@/types/service.types";
@@ -50,7 +53,7 @@ export default function CampaignCard({ campaign }: Props) {
             {campaign.name}
           </CardTitle>
           <CardDescription className="text-xs flex items-center gap-1.5 mt-1">
-            <Calendar className="w-3.5 h-3.5" />
+            <HugeiconsIcon icon={Calendar01Icon} className={"size-3.5 "} />
             <span>
               Created {new Date(campaign.created_at).toLocaleDateString()}
             </span>
@@ -62,7 +65,7 @@ export default function CampaignCard({ campaign }: Props) {
         <div className="grid grid-cols-2 gap-3 py-3 border-y border-border/50">
           <div className="space-y-0.5">
             <p className="text-[10px] font-medium text-muted-foreground uppercase tracking-wider flex items-center gap-1">
-              <DollarSign className="w-3 h-3 text-muted-foreground/70" />
+              <HugeiconsIcon icon={Wallet01Icon} className={"size-3 "} />
               Total Budget
             </p>
             <p className="text-sm font-bold truncate">
@@ -70,7 +73,11 @@ export default function CampaignCard({ campaign }: Props) {
             </p>
           </div>
           <div className="space-y-0.5 border-l border-border/50 pl-3">
-            <p className="text-[10px] font-medium text-muted-foreground uppercase tracking-wider">
+            <p className="  text-[10px] font-medium text-muted-foreground uppercase tracking-wider flex items-center gap-1">
+              <HugeiconsIcon
+                icon={Dollar01FreeIcons}
+                className={"size-3 text-muted-foreground"}
+              />
               Daily Budget
             </p>
             <p className="text-sm font-bold truncate">
@@ -80,10 +87,13 @@ export default function CampaignCard({ campaign }: Props) {
         </div>
 
         <div className="flex items-center justify-between text-xs text-muted-foreground pt-1">
-          <div className="flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity">
+          <Link
+            href={`/campaigns/${campaign.id}`}
+            className="flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity"
+          >
             <TrendingUp className="w-3.5 h-3.5 text-primary" />
             <span className="font-semibold text-primary">View Insights</span>
-          </div>
+          </Link>
           <span className="text-[10px] font-medium text-muted-foreground/60 uppercase">
             ID: {campaign.id.slice(0, 8)}
           </span>

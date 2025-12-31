@@ -30,7 +30,7 @@ export default function CampaignsPage() {
             Manage, monitor and optimize your advertising performance.
           </p>
         </div>
-        <Button className="w-fit">
+        <Button disabled className="w-fit">
           <Plus className="mr-2 h-4 w-4" />
           Create Campaign
         </Button>
@@ -42,6 +42,7 @@ export default function CampaignsPage() {
             fallback={
               <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
                 {[...Array(4)].map((_, i) => (
+                  // biome-ignore lint/suspicious/noArrayIndexKey: Nothing to add here
                   <Skeleton key={i} className="h-32 w-full" />
                 ))}
               </div>
