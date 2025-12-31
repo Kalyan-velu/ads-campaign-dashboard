@@ -26,7 +26,6 @@ export const sseEventStream = (
   {
     onOpen,
     onMessage,
-    onClose,
     onError,
   }: {
     onOpen?: (e: Event) => void;

@@ -5,6 +5,7 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+// biome-ignore lint/suspicious/noExplicitAny: Generic function type requires 'any' for flexible parameter types in debounce utility
 export const debounce = <F extends (...args: any[]) => any>(
   func: F,
   delay: number,
