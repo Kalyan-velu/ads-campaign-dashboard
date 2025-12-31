@@ -11,16 +11,16 @@ import {getCampaigns, getGlobalInsights} from "@/services/campaign.service";
 export default function CampaignsPage() {
   const queryClients = getQueryClient();
 
-  void queryClients.prefetchQuery({
-    queryKey: ["campaigns"],
-    queryFn: getCampaigns,
-  });
-
-  void queryClients.prefetchQuery({
-    queryKey: ["campaigns", "insights"],
-    queryFn: getGlobalInsights,
-  });
-
+  void Promise.all([
+    queryClients.prefetchQuery({
+      queryKey: ["campaigns"],
+      queryFn: getCampaigns,
+    }),
+    queryClients.prefetchQuery({
+      queryKey: ["campaigns", "insights"],
+      queryFn: getGlobalInsights,
+    }),
+  ]);
   return (
     <div className="space-y-8">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">

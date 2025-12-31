@@ -20,7 +20,7 @@ export default async function CampaignDetailsPage({
   const queryClient = getQueryClient();
   const campaignId = (await params).campaignId;
 
-  await Promise.all([
+  void Promise.all([
     queryClient.prefetchQuery(getCampaignByIdQueryOptions(campaignId)),
     queryClient.prefetchQuery(getCampaignInsightsByIdQueryOptions(campaignId)),
     queryClient.prefetchQuery(campaignsQueryOptions),
